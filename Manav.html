@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Maryam — Nikah, Poetry & Resonance</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #050508;
+      --rose: #d76e7d;
+      --deep-rose: #d24155;
+      --gold: #e6c280;
+      --text: #ebe1e6;
+      --muted: #918287;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      height: 100%;
+      min-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ambient floating particles background */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    /* Corner registration marks with safe-area support */
+    .corner {
+      position: fixed;
+      width: clamp(14px, 3vw, 22px);
+      height: clamp(14px, 3vw, 22px);
+      border-color: #4b4146;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .tl { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); border-width: 1px 0 0 1px; }
+    .tr { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); border-width: 1px 1px 0 0; }
+    .bl { bottom: max(12px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); border-width: 0 0 1px 1px; }
+    .br { bottom: max(12px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); border-width: 0 1px 1px 0; }
+
+    /* Page Container Transitions */
+    .page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) clamp(16px, 4vw, 32px) max(20px, env(safe-area-inset-bottom));
+      text-align: center;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      overflow-y: auto;
+      transform: translateY(16px) scale(0.98);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ---------------- PAGE 1: ROMANTIC NIKAH INTRO ---------------- */
+    .top-kicker {
+      font-family: "Courier New", monospace;
+      font-size: clamp(0.65rem, 2.2vw, 0.8rem);
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: clamp(10px, 2dvh, 18px);
+      text-transform: uppercase;
+    }
+
+    /* Animated Nikah Rings & Heartbeat Halo */
+    .rings-stage {
+      position: relative;
+      width: clamp(130px, 34vw, 170px);
+      height: clamp(72px, 18vw, 96px);
+      margin: 4px auto clamp(14px, 2.5dvh, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ring {
+      position: absolute;
+      width: clamp(54px, 14vw, 72px);
+      height: clamp(54px, 14vw, 72px);
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(230, 194, 128, 0.45), inset 0 0 12px rgba(230, 194, 128, 0.25);
+    }
+
+    .ring.left {
+      left: 16%;
+      animation: slideLeft 3.2s ease-out forwards, glowPulse 3s ease-in-out infinite;
+    }
+
+    .ring.right {
+      right: 16%;
+      border-color: var(--rose);
+      box-shadow: 0 0 18px rgba(215, 110, 125, 0.5), inset 0 0 12px rgba(215, 110, 125, 0.25);
+      animation: slideRight 3.2s ease-out forwards, glowPulse 3s ease-in-out 0.6s infinite;
+    }
+
+    .center-star {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff5f7;
+      box-shadow: 0 0 18px 4px var(--gold);
+      opacity: 0;
+      animation: starReveal 3.2s ease-out forwards;
+    }
+
+    @keyframes slideLeft {
+      0% { transform: translateX(-28px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideRight {
+      0% { transform: translateX(28px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes starReveal {
+      0%, 60% { opacity: 0; transform: scale(0.3); }
+      85% { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 0.9; transform: scale(1); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+
+    .maryam-title {
+      font-size: clamp(2rem, 7.5vw, 3.2rem);
+      font-weight: bold;
+      background: linear-gradient(135deg, #fff5f7 0%, #e6c280 55%, #d76e7d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: clamp(10px, 2dvh, 16px);
+      letter-spacing: 0.04em;
+    }
+
+    .nikah-text {
+      width: 100%;
+      max-width: 460px;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      line-height: 1.75;
+      color: #e6d7dd;
+      font-style: italic;
+      margin-bottom: clamp(20px, 3.5dvh, 30px);
+      padding: 0 6px;
+    }
+
+    .nikah-text b {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* ---------------- PAGE 2: SPECIAL GIFT POETRY PAGE ---------------- */
+    .gift-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 70dvh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(24, 17, 23, 0.92), rgba(9, 8, 12, 0.96));
+      border: 1px solid rgba(230, 194, 128, 0.35);
+      border-radius: 18px;
+      padding: clamp(18px, 3.5vw, 28px) clamp(16px, 4vw, 24px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(215, 110, 125, 0.14);
+      margin-bottom: clamp(16px, 2.5dvh, 24px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(230, 194, 128, 0.3) transparent;
+    }
+
+    .seal {
+      width: clamp(36px, 9vw, 44px);
+      height: clamp(36px, 9vw, 44px);
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e2566b, #8b1c2d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff0f3;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(210, 65, 85, 0.5);
+    }
+
+    .gift-label {
+      font-family: "Courier New", monospace;
+      font-size: clamp(0.66rem, 2.2vw, 0.76rem);
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .poetry-content {
+      font-size: clamp(0.95rem, 3.7vw, 1.15rem);
+      line-height: 1.85;
+      color: #f6ecef;
+      font-style: italic;
+      padding: 12px 4px;
+      border-top: 1px solid rgba(230, 194, 128, 0.18);
+      border-bottom: 1px solid rgba(230, 194, 128, 0.18);
+      user-select: text;
+      -webkit-user-select: text;
+      word-wrap: break-word;
+    }
+
+    .poetry-footer {
+      margin-top: 12px;
+      font-size: clamp(0.82rem, 3vw, 0.94rem);
+      color: var(--rose);
+      letter-spacing: 0.05em;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, rgba(215, 110, 125, 0.22), rgba(230, 194, 128, 0.18));
+      border: 1px solid var(--gold);
+      color: #fff6f0;
+      font-family: Georgia, serif;
+      font-size: clamp(0.86rem, 3.2vw, 0.96rem);
+      letter-spacing: 0.08em;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(230, 194, 128, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .next-btn:hover {
+      background: linear-gradient(135deg, rgba(215, 110, 125, 0.35), rgba(230, 194, 128, 0.28));
+    }
+
+    .next-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ---------------- PAGE 3: RESONANCE CYMATICS ---------------- */
+    #page-3 {
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    header {
+      text-align: center;
+      margin-top: 4px;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    #chapter {
+      font-size: clamp(1rem, 4.2vw, 1.7rem);
+      font-weight: bold;
+      color: #d76e7d;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    #subtitle {
+      font-size: clamp(0.8rem, 3vw, 1.1rem);
+      font-style: italic;
+      color: #b97882;
+    }
+
+    .plate-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(68vw, 38dvh, 340px);
+      height: min(68vw, 38dvh, 340px);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px #967369, 0 0 0 7px rgba(95, 75, 75, 0.55), 0 0 36px rgba(210, 65, 95, 0.18);
+    }
+
+    canvas#plate {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .metrics {
+      text-align: center;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .metric-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: clamp(0.64rem, 2.3vw, 0.82rem);
+      letter-spacing: 0.22em;
+      color: #918287;
+    }
+
+    #freq-val {
+      font-size: clamp(1.35rem, 5.5vw, 2.1rem);
+      font-weight: bold;
+      color: #ebe1e6;
+      margin: 2px 0;
+    }
+
+    #poem {
+      min-height: 1.4em;
+      margin-top: 6px;
+      padding: 0 8px;
+      font-size: clamp(0.9rem, 3.8vw, 1.35rem);
+      font-weight: bold;
+      color: #d24155;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 14px rgba(210, 65, 85, 0.45);
+      transition: opacity 0.4s ease;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(6px, 1.8vw, 10px);
+      justify-content: center;
+      max-width: 480px;
+      width: 100%;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    button.ctrl {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #5c4b52;
+      color: #cbb8bf;
+      font-family: "Courier New", Courier, monospace;
+      font-size: clamp(0.68rem, 2.4vw, 0.78rem);
+      padding: 8px 11px;
+      min-height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.ctrl:hover {
+      border-color: #9c7a85;
+    }
+
+    button.ctrl:active {
+      background: rgba(215, 110, 125, 0.25);
+      border-color: #d76e7d;
+    }
+
+    /* Landscape mobile optimization */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .rings-stage {
+        width: 110px;
+        height: 56px;
+        margin-bottom: 8px;
+      }
+      .ring {
+        width: 46px;
+        height: 46px;
+      }
+      .nikah-text {
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+      .gift-card {
+        max-height: 64dvh;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+      }
+      .plate-wrapper {
+        width: min(34dvh, 170px);
+        height: min(34dvh, 170px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- ================= PAGE 1: ROMANTIC NIKAH INTRO ================= -->
+  <section id="page-1" class="page active">
+    <div class="top-kicker">07 December · One Year &amp; Forever</div>
+
+    <div class="rings-stage">
+      <div class="ring left"></div>
+      <div class="ring right"></div>
+      <div class="center-star"></div>
+    </div>
+
+    <h1 class="maryam-title">Maryam</h1>
+
+    <p class="nikah-text">
+      Ek saal pehle <b>7 December</b> ko hum mile the, aur tab se har din aur khubsurat lagne laga.<br><br>
+      Meri khwahish aur irada yahi hai ke main apni poori zindagi tumhare saath <b>Nikah</b> ke paak aur khoobsurat rishte mein jor loon.
+    </p>
+
+    <button class="next-btn" onclick="openPage(2)">Special Gift &rarr;</button>
+  </section>
+
+  <!-- ================= PAGE 2: SPECIAL GIFT POETRY PAGE ================= -->
+  <section id="page-2" class="page">
+    <div class="gift-card">
+      <div class="seal">&#10084;</div>
+      <div class="gift-label">Special Gift For Maryam</div>
+
+      <div class="poetry-content" id="my-poetry">
+        Hey mano 🙂<br>
+        bacha ya mare Zindagi ka best saal ha jo kuch kbi ksi la lia feel nhi kra wo sub tera lia kra tu wo ek wahid insan ha jis ka larna pr bhi ma nhi larta jis ka chup hona pr pareshan ho jata hu jis ka naraz hona pr manata hu ek larki jo meri akhrat ki bhi fekar krti ha jis na mujhe allah ka pass ana ka rasta btaya allah hmara sath da ma tuhje se nika bhi kro ga inshallah. Tare choti sa choti chez ka khayal rakho ga tare tbiyat tare pareshani teri family ya sub mera apna ha chata hu in sub ma tera sath dana jis din hum mila first time jb se la kr i know mera andar bhot kuch badla hoga but kya mera andar ka pyar km hua mare koi asi baat the jo myyana puri na ki ho pta nhi tuhje ache tareka sa smbhala ka nhi but jitna ma kr sakta tha kra or koshis kra hu or bather bn jao allah hmare dua qabool kre huma hmesha sath rakha ameen ❤️
+      </div>
+
+      <div class="poetry-footer">— Hamesha Tera bnka raho ga</div>
+    </div>
+
+    <button class="next-btn" onclick="openPage(3)">Enter Resonance &rarr;</button>
+  </section>
+
+  <!-- ================= PAGE 3: RESONANCE CYMATICS ================= -->
+  <section id="page-3" class="page">
+    <header>
+      <div id="chapter">I &nbsp;·&nbsp; SILENCE</div>
+      <div id="subtitle">a surface, waiting for sound</div>
+    </header>
+
+    <div class="plate-wrapper">
+      <canvas id="plate" width="220" height="220"></canvas>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-label">FREQUENCY</div>
+      <div id="freq-val">114.2 Hz</div>
+      <div class="metric-label" id="int-val">INTENSITY &nbsp; 100%</div>
+      <div id="poem"></div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl" id="btn-back" onclick="openPage(2)">&larr; GIFT</button>
+      <button class="ctrl" id="btn-down">- FREQ</button>
+      <button class="ctrl" id="btn-up">+ FREQ</button>
+      <button class="ctrl" id="btn-int-down">- INT</button>
+      <button class="ctrl" id="btn-int-up">+ INT</button>
+      <button class="ctrl" id="btn-reset">RESTART</button>
+    </div>
+  </section>
+
+  <script>
+    /* ---------------- AMBIENT PARTICLES (PAGES 1 & 2) ---------------- */
+    const ambCanvas = document.getElementById("ambient-canvas");
+    const ambCtx = ambCanvas.getContext("2d");
+    const dots = [];
+
+    function resizeAmb() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeAmb);
+    resizeAmb();
+
+    for (let i = 0; i < 60; i++) {
+      dots.push({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -Math.random() * 0.32 - 0.1,
+        a: Math.random() * 0.65 + 0.2,
+        gold: Math.random() > 0.45
+      });
+    }
+
+    function drawAmbient() {
+      ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -10) {
+          d.y = ambCanvas.height + 10;
+          d.x = Math.random() * ambCanvas.width;
+        }
+        if (d.x < 0) d.x = ambCanvas.width;
+        if (d.x > ambCanvas.width) d.x = 0;
+
+        ambCtx.beginPath();
+        ambCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ambCtx.fillStyle = d.gold
+          ? `rgba(230, 194, 128, ${d.a})`
+          : `rgba(215, 110, 125, ${d.a})`;
+        ambCtx.fill();
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+
+    /* ---------------- PAGE SWITCHER ---------------- */
+    let startedLoop = false;
+
+    function openPage(pageNum) {
+      document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+        p.scrollTop = 0;
+      });
+      document.getElementById(`page-${pageNum}`).classList.add("active");
+
+      if (pageNum === 3) {
+        ambCanvas.style.opacity = "0.18";
+        if (!startedLoop) {
+          startedLoop = true;
+          freqIdx = 0;
+          frequency = waypoints[0];
+          intensity = 1.0;
+          simTime = 0.0;
+          autoSweep = true;
+          lastTime = performance.now();
+          requestAnimationFrame(loop);
+        }
+      } else {
+        ambCanvas.style.opacity = "1";
+      }
+    }
+
+    /* ---------------- RESONANCE CYMATICS CODE ---------------- */
+    const canvas = document.getElementById("plate");
+    const ctx = canvas.getContext("2d");
+    const RES = canvas.width;
+
+    const chapterEl = document.getElementById("chapter");
+    const subtitleEl = document.getElementById("subtitle");
+    const freqValEl = document.getElementById("freq-val");
+    const intValEl = document.getElementById("int-val");
+    const poemEl = document.getElementById("poem");
+
+    const R_GRID = new Float32Array(RES * RES);
+    const THETA_GRID = new Float32Array(RES * RES);
+    const MASK = new Uint8Array(RES * RES);
+
+    for (let y = 0; y < RES; y++) {
+      const ny = -1.05 + (2.1 * y) / (RES - 1);
+      for (let x = 0; x < RES; x++) {
+        const nx = -1.05 + (2.1 * x) / (RES - 1);
+        const idx = y * RES + x;
+        const r = Math.hypot(nx, ny);
+        R_GRID[idx] = r;
+        THETA_GRID[idx] = Math.atan2(ny, nx);
+        MASK[idx] = r <= 1.0 ? 1 : 0;
+      }
+    }
+
+    const N_SAMPLES = 1024;
+    const HEART_R = new Float32Array(N_SAMPLES);
+    let MEAN_HEART_R = 0;
+
+    (function buildHeartTable() {
+      const rawPts = [];
+      const steps = 8000;
+      let minY = Infinity, maxY = -Infinity;
+      const ys = new Float32Array(steps);
+      const xs = new Float32Array(steps);
+
+      for (let i = 0; i < steps; i++) {
+        const t = (i / steps) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3) * 0.054;
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.054;
+        xs[i] = x;
+        ys[i] = y;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+
+      const yMid = 0.5 * (minY + maxY);
+      for (let i = 0; i < steps; i++) {
+        const cy = ys[i] - yMid;
+        const cx = xs[i];
+        rawPts.push({ ang: Math.atan2(cy, cx), r: Math.hypot(cx, cy) });
+      }
+      rawPts.sort((a, b) => a.ang - b.ang);
+
+      let sumR = 0;
+      let ptr = 0;
+      for (let i = 0; i < N_SAMPLES; i++) {
+        const targetAng = -Math.PI + (2 * Math.PI * i) / N_SAMPLES;
+        while (ptr < rawPts.length - 1 && rawPts[ptr + 1].ang < targetAng) {
+          ptr++;
+        }
+        HEART_R[i] = rawPts[ptr].r;
+        sumR += rawPts[ptr].r;
+      }
+      MEAN_HEART_R = sumR / N_SAMPLES;
+    })();
+
+    function lookupHeartR(theta) {
+      let norm = (theta + Math.PI) / (2 * Math.PI);
+      norm = norm - Math.floor(norm);
+      const fIdx = norm * N_SAMPLES;
+      const i0 = Math.floor(fIdx) % N_SAMPLES;
+      const i1 = (i0 + 1) % N_SAMPLES;
+      const frac = fIdx - Math.floor(fIdx);
+      return HEART_R[i0] * (1 - frac) + HEART_R[i1] * frac;
+    }
+
+    const MODEL = [
+      [0, 6.0, 0.0, 0.4, 0.0],
+      [1, 5.0, 0.4, -0.5, 0.15],
+      [2, 6.5, 0.8, 0.6, -0.2],
+      [4, 7.5, 1.2, -0.35, 0.35],
+      [6, 9.0, 1.7, 0.45, -0.45],
+    ];
+
+    const waypoints = [114.2, 173.1, 256.6, 358.2, 380.9, 397.6, 412.2, 443.4, 446.4, 488.2, 526.5, 527.9, 553.2, 625.7, 680.5];
+    let freqIdx = 0;
+    let frequency = waypoints[0];
+    let intensity = 1.0;
+    let simTime = 0.0;
+    let autoSweep = true;
+
+    const imgData = ctx.createImageData(RES, RES);
+    const pixels = imgData.data;
+
+    function updateStageUI(freq) {
+      let ch = "IV  ·  THE HEART FREQUENCY";
+      let sub = "the field tunes itself toward love";
+      let poem = "";
+
+      if (freq < 140.0) {
+        ch = "I  ·  SILENCE";
+        sub = "a surface, waiting for sound";
+      } else if (freq < 375.0) {
+        ch = "II  ·  FREQUENCY";
+        sub = "every tone draws its own geometry";
+      } else if (freq < 445.0) {
+        ch = "III  ·  RESONANCE";
+        sub = "waves meet, and order appears";
+      } else if (freq >= 527.5 && freq < 535.0) {
+        poem = "EVERYTHING HAS A FREQUENCY.";
+      } else if (freq >= 535.0 && freq < 600.0) {
+        poem = "AND SOMEHOW...";
+      } else if (freq >= 600.0) {
+        poem = "MY WORLD RESONATES WITH YOU.";
+      }
+
+      chapterEl.textContent = ch;
+      subtitleEl.textContent = sub;
+      poemEl.textContent = poem;
+      freqValEl.textContent = `${freq.toFixed(1)} Hz`;
+      intValEl.textContent = `INTENSITY   ${Math.round(intensity * 100)}%`;
+    }
+
+    function renderFrame(dt) {
+      simTime += dt;
+
+      if (autoSweep) {
+        const target = waypoints[freqIdx];
+        frequency += (target - frequency) * Math.min(1.0, dt * 1.35);
+        if (Math.abs(target - frequency) < 1.2 && freqIdx < waypoints.length - 1) {
+          freqIdx++;
+        }
+      }
+
+      updateStageUI(frequency);
+
+      const normF = Math.min(1.25, Math.max(0.0, (frequency - 100.0) / 600.0));
+      let heartT = Math.min(1.0, Math.max(0.0, (frequency - 445.0) / 85.0));
+      heartT = heartT * heartT * (3.0 - 2.0 * heartT);
+
+      const radialScale = 0.82 + 0.12 * Math.sin(simTime * 1.4);
+      const baseR = MEAN_HEART_R * radialScale;
+      const denom = 1.0 + 0.65 * MODEL.length;
+      const sinTime = Math.sin(simTime * 1.2);
+
+      for (let i = 0; i < RES * RES; i++) {
+        const pIdx = i * 4;
+        if (!MASK[i]) {
+          pixels[pIdx] = 5;
+          pixels[pIdx + 1] = 5;
+          pixels[pIdx + 2] = 8;
+          pixels[pIdx + 3] = 255;
+          continue;
+        }
+
+        const r = R_GRID[i];
+        const theta = THETA_GRID[i];
+        let rCoord = r;
+
+        if (heartT > 0.001) {
+          const rH = Math.max(lookupHeartR(theta) * radialScale, 1e-4);
+          const rHeartEquiv = (Math.max(r, 1e-6) / rH) * baseR;
+          rCoord = (1.0 - heartT) * r + heartT * rHeartEquiv;
+        }
+
+        let wave = 0.0;
+        for (let mIdx = 0; mIdx < MODEL.length; mIdx++) {
+          const [m, kBase, phi0, drift, rot] = MODEL[mIdx];
+          const weight = Math.min(1.35, Math.max(0.1, 0.25 + normF * (0.45 + 0.22 * mIdx)));
+          const k = kBase * (0.65 + 1.15 * normF);
+          const radialStanding = Math.cos(k * rCoord - phi0 - simTime * drift);
+          const angularStanding = m > 0 ? Math.cos(theta * m + rot * simTime * 0.25) : 1.0;
+          const standing = radialStanding * angularStanding;
+          const ridge = Math.exp(-10.0 * standing * standing);
+          wave += weight * (0.55 * standing + 0.75 * ridge);
+        }
+
+        wave /= denom;
+        const bowl = Math.max(0.0, 1.0 - 0.12 * r * r);
+        const field = Math.tanh(wave * 1.35 * intensity) * bowl;
+
+        const u = Math.min(1.0, Math.max(0.0, 0.5 + 0.5 * field));
+        const glow = Math.pow(u, 1.65);
+
+        const red = Math.min(255, Math.max(0, 28 + 195 * glow + 32 * heartT * Math.sin(u * Math.PI) + 14 * sinTime));
+        const green = Math.min(255, Math.max(0, 18 + 105 * Math.pow(glow, 1.35) + 55 * Math.pow(u, 4.0)));
+        const blue = Math.min(255, Math.max(0, 68 + 155 * Math.pow(glow, 0.9) + 40 * (1.0 - heartT) * u));
+
+        pixels[pIdx] = red;
+        pixels[pIdx + 1] = green;
+        pixels[pIdx + 2] = blue;
+        pixels[pIdx + 3] = 255;
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    // Touch & Button Controls
+    document.getElementById("btn-up").onclick = () => {
+      autoSweep = false;
+      frequency = Math.min(900, frequency + 10);
+    };
+    document.getElementById("btn-down").onclick = () => {
+      autoSweep = false;
+      frequency = Math.max(60, frequency - 10);
+    };
+    document.getElementById("btn-int-up").onclick = () => {
+      intensity = Math.min(1.5, intensity + 0.05);
+    };
+    document.getElementById("btn-int-down").onclick = () => {
+      intensity = Math.max(0.2, intensity - 0.05);
+    };
+    document.getElementById("btn-reset").onclick = () => {
+      freqIdx = 0;
+      frequency = waypoints[0];
+      intensity = 1.0;
+      simTime = 0.0;
+      autoSweep = true;
+    };
+
+    // Keyboard Controls
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { autoSweep = false; frequency = Math.min(900, frequency + 8); }
+      if (e.key === "ArrowLeft") { autoSweep = false; frequency = Math.max(60, frequency - 8); }
+      if (e.key === "ArrowUp") intensity = Math.min(1.5, intensity + 0.05);
+      if (e.key === "ArrowDown") intensity = Math.max(0.2, intensity - 0.05);
+      if (e.key.toLowerCase() === "r") document.getElementById("btn-reset").click();
+    });
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      renderFrame(dt);
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
